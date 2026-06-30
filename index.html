@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Romain Cabrol — Contrôleur de gestion · Data / BI</title>
+<meta name="description" content="Romain Cabrol — étudiant M1 Expert Audit & Contrôle de gestion (ESG Toulouse). Recherche une alternance M2 en contrôle de gestion, data analyse et BI en Occitanie pour 2026-2027." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F3F4F1;
+    --card:#FBFBF9;
+    --ink:#13243A;
+    --ink-soft:#46596E;
+    --line:#D7DCD6;
+    --line-strong:#C0C7BF;
+    --accent:#1B6B50;        /* vert ledger / écart favorable */
+    --accent-deep:#124a37;
+    --accent-soft:#E4EFE9;
+    --shadow:0 18px 40px -24px rgba(19,36,58,.45);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .mono{font-family:"IBM Plex Mono",monospace;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar__row{display:flex;align-items:center;gap:18px;height:58px;}
+  .brand{font-family:"Archivo",sans-serif;font-weight:700;letter-spacing:.02em;font-size:15px;}
+  .brand b{color:var(--accent);}
+  .nav{margin-left:auto;display:flex;gap:22px;}
+  .nav a{
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.04em;
+    color:var(--ink-soft);text-decoration:none;text-transform:uppercase;
+  }
+  .nav a:hover{color:var(--accent);}
+  @media(max-width:720px){.nav{display:none;}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 30px;}
+  .avail{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--accent-deep);
+    background:var(--accent-soft);border:1px solid #c5e0d4;
+    padding:7px 13px;border-radius:999px;
+  }
+  .avail .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 0 rgba(27,107,80,.6);animation:pulse 2.4s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(27,107,80,.55);}70%{box-shadow:0 0 0 7px rgba(27,107,80,0);}100%{box-shadow:0 0 0 0 rgba(27,107,80,0);}}
+  .hero h1{
+    font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:-.02em;
+    font-size:clamp(40px,8vw,78px);line-height:.96;margin:22px 0 8px;
+  }
+  .hero__role{
+    font-size:clamp(18px,3.2vw,24px);font-weight:500;color:var(--ink);max-width:30ch;
+  }
+  .hero__role b{color:var(--accent);font-weight:600;}
+  .hero__lead{margin:18px 0 0;max-width:60ch;color:var(--ink-soft);}
+  .kv{
+    margin:26px 0 4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  @media(min-width:680px){.kv{grid-template-columns:repeat(4,1fr);}}
+  .kv div{background:var(--card);padding:13px 15px;}
+  .kv dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 3px;}
+  .kv dd{margin:0;font-weight:600;font-size:14.5px;}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:15px;
+    padding:13px 22px;border-radius:10px;text-decoration:none;border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn--primary{background:var(--accent);color:#fff;}
+  .btn--primary:hover{background:var(--accent-deep);transform:translateY(-1px);}
+  .btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-strong);}
+  .btn--ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
+
+  /* ---------- metrics ---------- */
+  .metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);}
+  .metrics__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;}
+  @media(min-width:760px){.metrics__grid{grid-template-columns:repeat(5,1fr);}}
+  .metric{padding:26px 18px;border-right:1px solid var(--line);}
+  .metric:last-child{border-right:none;}
+  @media(max-width:759px){.metric{border-bottom:1px solid var(--line);}.metric:nth-child(2n){border-right:none;}}
+  .metric .num{font-family:"Archivo",sans-serif;font-weight:700;font-size:30px;line-height:1;letter-spacing:-.02em;}
+  .metric .num span{color:var(--accent);font-size:18px;}
+  .metric .lab{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px;}
+
+  /* ---------- generic section ---------- */
+  section.block{padding:60px 0;}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);display:flex;align-items:center;gap:12px;margin:0 0 26px;
+  }
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--line);}
+  .eyebrow .idx{color:var(--ink-soft);}
+  h2.title{font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(24px,4vw,34px);letter-spacing:-.01em;margin:0 0 8px;}
+
+  /* ---------- skills ---------- */
+  .skills__hint{color:var(--ink-soft);font-size:14.5px;margin:-4px 0 24px;}
+  .skills{display:flex;flex-wrap:wrap;gap:12px;}
+  .skill{position:relative;}
+  .skill__chip{
+    font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:15px;
+    display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+    background:var(--card);color:var(--ink);border:1px solid var(--line-strong);
+    padding:11px 16px;border-radius:10px;transition:all .15s ease;
+  }
+  .skill__chip:hover,.skill__chip:focus-visible{border-color:var(--accent);color:var(--accent-deep);background:#fff;outline:none;}
+  .skill__chip[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep);}
+  .skill__chip .i{
+    width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
+    background:var(--accent-soft);color:var(--accent-deep);border:1px solid #cfe3da;
+  }
+  .skill__pop{
+    position:absolute;top:calc(100% + 10px);left:0;z-index:30;width:min(340px,86vw);
+    background:var(--card);border:1px solid var(--line-strong);border-radius:12px;
+    box-shadow:var(--shadow);padding:16px 17px;
+    opacity:0;visibility:hidden;transform:translateY(6px);
+    transition:opacity .16s ease,transform .16s ease,visibility .16s;
+  }
+  .skill__pop.is-open{opacity:1;visibility:visible;transform:translateY(0);}
+  .skill__pop.align-right{left:auto;right:0;}
+  .skill__pop::before{
+    content:"";position:absolute;top:-6px;width:11px;height:11px;background:var(--card);
+    border-left:1px solid var(--line-strong);border-top:1px solid var(--line-strong);
+    transform:rotate(45deg);left:22px;
+  }
+  .skill__pop.align-right::before{left:auto;right:22px;}
+  .skill__pop h4{margin:0 0 9px;font-family:"Archivo",sans-serif;font-size:15px;font-weight:700;color:var(--accent-deep);}
+  .skill__pop ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .skill__pop li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.45;color:var(--ink-soft);}
+  .skill__pop li::before{content:"▲";position:absolute;left:0;top:1px;color:var(--accent);font-size:9px;}
+  .skill__pop b{color:var(--ink);font-weight:600;}
+
+  /* ---------- timeline ---------- */
+  .tl{position:relative;margin-top:6px;}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line);}
+  .tl__item{position:relative;padding:0 0 30px 38px;}
+  .tl__item:last-child{padding-bottom:0;}
+  .tl__item::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--accent);}
+  .tl__date{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.03em;color:var(--accent-deep);text-transform:uppercase;}
+  .tl__head{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;margin:4px 0 1px;}
+  .tl__org{color:var(--ink-soft);font-size:14.5px;font-weight:500;margin-bottom:9px;}
+  .tl__body{color:var(--ink-soft);font-size:14.5px;max-width:64ch;}
+  .tl__body b{color:var(--ink);font-weight:600;}
+
+  /* ---------- two-col grid ---------- */
+  .cols{display:grid;gap:34px;}
+  @media(min-width:780px){.cols{grid-template-columns:1.15fr .85fr;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;}
+  .card h3{font-family:"Archivo",sans-serif;font-size:16px;margin:0 0 14px;}
+  .edu{display:flex;flex-direction:column;gap:16px;}
+  .edu__row{display:flex;gap:14px;}
+  .edu__yr{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--accent-deep);min-width:78px;padding-top:2px;}
+  .edu__txt strong{display:block;font-size:15px;}
+  .edu__txt span{color:var(--ink-soft);font-size:13.5px;}
+  .taglist{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--paper);border:1px solid var(--line);padding:6px 11px;border-radius:7px;color:var(--ink-soft);}
+  .lang{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:9px 0;}
+  .lang:last-child{border-bottom:none;}
+  .lang b{font-weight:600;}
+  .lang span{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--accent-deep);}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--ink);color:#EAF0EC;border-radius:0;}
+  .contact .wrap{padding:64px 24px;}
+  .contact h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);letter-spacing:-.02em;margin:0 0 10px;}
+  .contact p.lead{color:#A9BCB2;max-width:52ch;margin:0 0 30px;}
+  .contact__grid{display:grid;gap:14px;grid-template-columns:1fr;}
+  @media(min-width:680px){.contact__grid{grid-template-columns:repeat(3,1fr);}}
+  .ci{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#EAF0EC;
+    border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px;transition:all .15s ease;}
+  .ci:hover{border-color:var(--accent);background:rgba(27,107,80,.18);transform:translateY(-2px);}
+  .ci small{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8FA89B;}
+  .ci b{font-weight:600;font-size:15.5px;word-break:break-word;}
+  .mailcta{margin-top:26px;}
+  .contact .btn--primary{background:var(--accent);}
+  .contact .btn--primary:hover{background:#fff;color:var(--accent-deep);}
+
+  footer{padding:26px 0;text-align:center;color:var(--ink-soft);font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.03em;}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <div class="brand">Romain <b>Cabrol</b></div>
+    <nav class="nav">
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#formation">Formation</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/romain-cabrol" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="avail"><span class="dot"></span>Disponible — alternance M2 · Sept→Déc 2026</span>
+    <h1>Romain Cabrol</h1>
+    <p class="hero__role"><b>Contrôle de gestion</b>, data analyse &amp; <b>Business Intelligence</b></p>
+    <p class="hero__lead">Étudiant en Master <b>Expert Audit &amp; Contrôle de gestion</b> à l'ESG Toulouse, je transforme la donnée financière en outils de décision : reporting SAP Analytics Cloud, analyses d'écarts CA/marges et automatisation Excel/Python. Je recherche une alternance de dernière année pour 2026-2027.</p>
+
+    <dl class="kv">
+      <div><dt>Rythme</dt><dd>3 j entreprise / 2 j école</dd></div>
+      <div><dt>Période</dt><dd>Sept→Déc 2026, 1 an</dd></div>
+      <div><dt>Zone</dt><dd>Occitanie</dd></div>
+      <div><dt>Mobilité</dt><dd>Permis B + véhicule</dd></div>
+    </dl>
+
+    <div class="cta">
+      <a class="btn btn--primary" href="mailto:RomainCabrol81580@outlook.fr?subject=Alternance%20M2%20Contr%C3%B4le%20de%20gestion%20%E2%80%94%20Romain%20Cabrol&amp;body=Bonjour%20Romain%2C%0D%0A%0D%0A">Me contacter par e-mail</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/romain-cabrol" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn--ghost" href="tel:+33659376806">06 59 37 68 06</a>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics">
+  <div class="wrap">
+    <div class="metrics__grid">
+      <div class="metric"><div class="num">~300<span> h</span></div><div class="lab">Développement SAC</div></div>
+      <div class="metric"><div class="num">13</div><div class="lab">Rapports BI livrés</div></div>
+      <div class="metric"><div class="num">72</div><div class="lab">Utilisateurs formés</div></div>
+      <div class="metric"><div class="num">11<span> M+</span></div><div class="lab">Lignes traitées (WebI)</div></div>
+      <div class="metric"><div class="num">116</div><div class="lab">Contrôles tarifaires</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section class="block" id="competences">
+  <div class="wrap">
+    <p class="eyebrow"><span class="idx">01</span> Compétences</p>
+    <h2 class="title">Des compétences justifiées par des preuves</h2>
+    <p class="skills__hint">Survolez ou sélectionnez une compétence pour afficher les réalisations concrètes qui l'appuient.</p>
+
+    <div class="skills" id="skillsRoot">
+
+      <div class="skill">
+        <button class="skill__chip" aria-expanded="false">SAP Analytics Cloud <span class="i">i</span></button>
+        <div class="skill__pop" role="tooltip">
+          <h4>SAP Analytics Cloud — Key User finance</h4>
+          <ul>
+            <li><b>~300 h</b> de développement ; <b>13 rapports</b> construits sur 4 modèles de données.</li>
+            <li>Garant de l'intégralité de la <b>donnée financière France</b> intégrée dans SAC.</li>
+            <li>Analyses <b>Réel vs N-1 vs Budget</b> et effets <b>Volume / Prix / Coûts / Mix</b> sur le CA et les marges.</li>
+            <li><b>72 utilisateurs formés</b> ; documentation des données et calculs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <button class="skill__chip" aria-expanded="false">SAP Business Web Intelligence <span class="i">i</span></button>
+        <div class="skill__pop" role="tooltip">
+          <h4>SAP BusinessObjects Web Intelligence</h4>
+          <ul>
+            <li><b>3 rapports</b> développés sur des univers de <b>plus de 11 millions de lignes</b>.</li>
+            <li>Extraction et restitution de données financières à grande échelle.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <button class="skill__chip" aria-expanded="false">Excel avancé (VBA, TCD) <span class="i">i</span></button>
+        <div class="skill__pop" role="tooltip">
+          <h4>Excel avancé — automatisation</h4>
+          <ul>
+            <li>Automatisation des <b>fichiers de clôture</b> : tableaux, fonctions, TCD et <b>macros VBA</b>.</li>
+            <li><b>116 contrôles tarifaires</b> et mise en place de contrôles dynamiques.</li>
+            <li>Simplification des fichiers historiques ; formation de collaborateurs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <button class="skill__chip" aria-expanded="false">Python (pandas · NumPy · Matplotlib) <span class="i">i</span></button>
+        <div class="skill__pop" role="tooltip">
+          <h4>Python pour la data financière</h4>
+          <ul>
+            <li>Traitement de fichiers de <b>plus d'un million de lignes</b>.</li>
+            <li>Nettoyage et agrégation avec <b>pandas / NumPy</b>, génération de graphiques <b>Matplotlib</b>.</li>
+            <li>Intégration directe dans Excel pour les gros volumes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <button class="skill__chip" aria-expanded="false">Contrôle de gestion commercial <span class="i">i</span></button>
+        <div class="skill__pop" role="tooltip">
+          <h4>Contrôle de gestion commercial</h4>
+          <ul>
+            <li>Participation aux <b>clôtures mensuelles</b> et au reporting.</li>
+            <li>Analyses d'écarts CA / marges (effets <b>Volume / Prix / Coûts / Mix</b>).</li>
+            <li>Contrôle des <b>changements tarifaires</b> clients France ; déclarations <b>INSEE</b> mensuelles.</li>
+            <li>Revue des procédures tarifaires avec les commissaires aux comptes <b>KPMG</b>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <button class="skill__chip" aria-expanded="false">Pédagogie &amp; conduite du changement <span class="i">i</span></button>
+        <div class="skill__pop" role="tooltip">
+          <h4>Formation &amp; accompagnement</h4>
+          <ul>
+            <li><b>72 utilisateurs SAC</b> formés ; veille technologique sur les outils.</li>
+            <li>Documentation des données et des calculs créés.</li>
+            <li><b>Cours particuliers</b> de maths et d'anglais (2018-2024).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <button class="skill__chip" aria-expanded="false">Anglais — courant B2-C1 <span class="i">i</span></button>
+        <div class="skill__pop" role="tooltip">
+          <h4>Anglais professionnel</h4>
+          <ul>
+            <li>Séjours en <b>Irlande</b>, aux <b>États-Unis</b> et à <b>Londres</b>.</li>
+            <li>Pratique régulière via les cours particuliers d'anglais.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <button class="skill__chip" aria-expanded="false">Autonomie &amp; résolution de problèmes <span class="i">i</span></button>
+        <div class="skill__pop" role="tooltip">
+          <h4>Autonomie &amp; rigueur</h4>
+          <ul>
+            <li><b>Alignement</b> des méthodes de calcul entre les différents contrôles de gestion.</li>
+            <li>Développement d'un <b>jeu de données</b> dédié à l'analyse A&amp;P.</li>
+            <li>Simplification de processus récurrents et de fichiers complexes.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="block" id="parcours" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <p class="eyebrow"><span class="idx">02</span> Parcours professionnel</p>
+    <h2 class="title">Expérience</h2>
+    <div class="tl">
+
+      <div class="tl__item">
+        <div class="tl__date">Sept 2024 — Sept 2026 · Alternance</div>
+        <div class="tl__head">Contrôleur de gestion commercial &amp; Key User BI</div>
+        <div class="tl__org">Nutrition &amp; Santé France — agroalimentaire bio, Revel (31) · équipe finance (5 pers.), rattaché à la Directrice Financière France</div>
+        <div class="tl__body"><b>BI :</b> Key User SAP Analytics Cloud et Web Intelligence ; création des analyses « Réel vs N-1 vs Budget » et des effets Volume/Prix/Coûts/Mix ; garant de la donnée financière France et de la formation de 72 utilisateurs. <b>Contrôle de gestion :</b> automatisation des fichiers de clôture (TCD, VBA, Python), contrôles dynamiques, contrôle des changements tarifaires clients et déclarations INSEE mensuelles.</div>
+      </div>
+
+      <div class="tl__item">
+        <div class="tl__date">Déc 2023 — Févr 2024 · Stage</div>
+        <div class="tl__head">Stagiaire data &amp; contrôle</div>
+        <div class="tl__org">Nutrition &amp; Santé — Revel (31)</div>
+        <div class="tl__body">Correction d'historique sur FuturMaster, vérification de données et mise en place de <b>process Excel automatisés</b>.</div>
+      </div>
+
+      <div class="tl__item">
+        <div class="tl__date">Jan — Févr 2023 · Stage</div>
+        <div class="tl__head">Stagiaire gestion de rayon</div>
+        <div class="tl__org">Système U — Soual (81)</div>
+        <div class="tl__body">Gestion des articles (bières et jus de fruits) en magasin.</div>
+      </div>
+
+      <div class="tl__item">
+        <div class="tl__date">2018 — 2024</div>
+        <div class="tl__head">Professeur particulier — mathématiques &amp; anglais</div>
+        <div class="tl__org">Activité indépendante</div>
+        <div class="tl__body">Évaluation du niveau, préparation de cours et d'examens, entraînement à l'expression orale.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION + EXTRAS -->
+<section class="block" id="formation">
+  <div class="wrap">
+    <p class="eyebrow"><span class="idx">03</span> Formation &amp; au-delà</p>
+    <div class="cols">
+
+      <div>
+        <h2 class="title" style="margin-bottom:22px;">Formation</h2>
+        <div class="card">
+          <div class="edu">
+            <div class="edu__row">
+              <div class="edu__yr mono">2025 — 2027</div>
+              <div class="edu__txt"><strong>Master Expert Audit &amp; Contrôle de gestion</strong><span>ESG Toulouse — M1 en cours, M2 en alternance recherchée</span></div>
+            </div>
+            <div class="edu__row">
+              <div class="edu__yr mono">2025</div>
+              <div class="edu__txt"><strong>Bachelor Audit &amp; Contrôle de gestion</strong><span>ESG Toulouse</span></div>
+            </div>
+            <div class="edu__row">
+              <div class="edu__yr mono">2020</div>
+              <div class="edu__txt"><strong>Baccalauréat S</strong><span>Sciences de l'ingénieur</span></div>
+            </div>
+            <div class="edu__row">
+              <div class="edu__yr mono">2022</div>
+              <div class="edu__txt"><strong>Permis B</strong><span>Véhicule personnel</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="title" style="margin-bottom:22px;">Langues &amp; engagements</h2>
+        <div class="card" style="margin-bottom:18px;">
+          <h3>Langues</h3>
+          <div class="lang"><b>Français</b><span>Langue maternelle</span></div>
+          <div class="lang"><b>Anglais</b><span>Courant B2-C1</span></div>
+        </div>
+        <div class="card" style="margin-bottom:18px;">
+          <h3>Outils</h3>
+          <div class="taglist">
+            <span class="tag">SAP Analytics Cloud</span>
+            <span class="tag">SAP Web Intelligence</span>
+            <span class="tag">Excel / VBA</span>
+            <span class="tag">Python</span>
+            <span class="tag">PowerPoint</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Vie associative</h3>
+          <div class="tl__body" style="font-size:14px;">Responsable du <b>Bureau des Jeux</b> (ESME Sudria). <b>Trésorerie &amp; sponsoring</b> du voyage scolaire aux États-Unis.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Travaillons ensemble.</h2>
+    <p class="lead">Un poste d'alternance en contrôle de gestion, data ou BI à pourvoir en Occitanie ? Le bouton ci-dessous ouvre votre messagerie avec mon adresse pré-remplie.</p>
+
+    <div class="contact__grid">
+      <a class="ci" href="mailto:RomainCabrol81580@outlook.fr?subject=Alternance%20M2%20Contr%C3%B4le%20de%20gestion%20%E2%80%94%20Romain%20Cabrol&amp;body=Bonjour%20Romain%2C%0D%0A%0D%0A">
+        <small>E-mail</small><b>RomainCabrol81580@outlook.fr</b>
+      </a>
+      <a class="ci" href="tel:+33659376806">
+        <small>Téléphone</small><b>06 59 37 68 06</b>
+      </a>
+      <a class="ci" href="https://www.linkedin.com/in/romain-cabrol" target="_blank" rel="noopener">
+        <small>LinkedIn</small><b>in/romain-cabrol&nbsp;↗</b>
+      </a>
+      <div class="ci" style="cursor:default;">
+        <small>Localisation</small><b>Labège (31) · Occitanie</b>
+      </div>
+    </div>
+
+    <div class="mailcta">
+      <a class="btn btn--primary" href="mailto:RomainCabrol81580@outlook.fr?subject=Alternance%20M2%20Contr%C3%B4le%20de%20gestion%20%E2%80%94%20Romain%20Cabrol&amp;body=Bonjour%20Romain%2C%0D%0A%0D%0A">Ouvrir mon application mail</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Romain Cabrol — Conçu et codé à la main.</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  (function(){
+    const skills = Array.from(document.querySelectorAll('#skillsRoot .skill'));
+    let pinned = null;
+
+    function pop(skill){ return skill.querySelector('.skill__pop'); }
+    function chip(skill){ return skill.querySelector('.skill__chip'); }
+
+    function place(skill){
+      // évite le débordement à droite sur petits écrans
+      const p = pop(skill);
+      p.classList.remove('align-right');
+      const rect = p.getBoundingClientRect();
+      const chipRect = chip(skill).getBoundingClientRect();
+      if(chipRect.left + rect.width > window.innerWidth - 12){
+        p.classList.add('align-right');
+      }
+    }
+
+    function open(skill){
+      close(true);                 // un seul ouvert à la fois
+      pop(skill).classList.add('is-open');
+      chip(skill).setAttribute('aria-expanded','true');
+      place(skill);
+    }
+    function close(all){
+      skills.forEach(s=>{
+        if(!all && s===pinned) return;
+        pop(s).classList.remove('is-open');
+        chip(s).setAttribute('aria-expanded','false');
+      });
+    }
+
+    skills.forEach(skill=>{
+      const c = chip(skill);
+
+      // survol (souris)
+      skill.addEventListener('mouseenter',()=>{ if(!pinned) open(skill); });
+      skill.addEventListener('mouseleave',()=>{ if(!pinned) close(false); });
+
+      // sélection clavier
+      c.addEventListener('focus',()=>{ if(!pinned) open(skill); });
+      c.addEventListener('blur',()=>{ if(!pinned) close(false); });
+
+      // clic / tap = épingle (utile sur mobile)
+      c.addEventListener('click',(e)=>{
+        e.preventDefault();
+        if(pinned===skill){ pinned=null; close(true); }
+        else { pinned=skill; open(skill); }
+      });
+    });
+
+    // clic à l'extérieur
+    document.addEventListener('click',(e)=>{
+      if(pinned && !pinned.contains(e.target)){ pinned=null; close(true); }
+    });
+    // touche Échap
+    document.addEventListener('keydown',(e)=>{
+      if(e.key==='Escape'){ pinned=null; close(true); }
+    });
+  })();
+</script>
+</body>
+</html>
